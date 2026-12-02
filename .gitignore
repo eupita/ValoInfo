@@ -1,0 +1,21 @@
+# Compilado
+target/
+bin/
+*.class
+*.jar
+
+# Editores
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+
+# Logs e senhas
+*.log
+.env
+
+# Sistema
+.DS_Store
+Thumbs.db

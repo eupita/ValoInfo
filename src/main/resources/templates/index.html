@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ValoInfo</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Lora:ital,wght@0,400..700;1,400..700&display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+    <header class="header">
+        <section>
+            <a href="#home" class="logo">
+                <img width="96" height="96" src="https://img.icons8.com/color/96/valorant.png" alt="Logo do Valorant">
+            </a>
+
+            <nav class="navbar">
+                <a href="#home">Home</a>
+                <a href="#sobre">Sobre</a>
+                <a href="#personagens">Personagens</a>
+                <a href="#cadastro">Login</a>
+            </nav>
+        </section>
+    </header>
+
+    <div class="home-container">
+        <section id="home">
+            <div class="content">
+                <h1>VALOINFO</h1>
+                <p>Valorant e um jogo de tiro em primeira pessoa (FPS) tatico desenvolvido e publicado pela Riot Games.
+                    O jogo combina elementos de jogos de tiro com habilidades unicas de personagens, oferecendo uma
+                    experiencia competitiva e estrategica para os jogadores.</p>
+            </div>
+        </section>
+    </div>
+
+    <section class="sobre" id="sobre">
+        <div class="row">
+            <div class="imagem-content">
+                <img width="200" height="200" alt="Arte de Valorant"
+                     src="https://www.pichauarena.com.br/wp-content/uploads/2024/05/EGS_VALORANT_RiotGames_S1_2560x1440-d9ca2c0fbaff9d80e8dedfbd726aa438.jpg.webp">
+            </div>
+            <div class="sobre-content">
+                <h2>Sobre nosso site</h2>
+                <p>Bem-vindo ao ValoInfo! Somos um site dedicado a fornecer informacoes atualizadas sobre o jogo
+                    Valorant. Aqui voce encontrara detalhes sobre personagens, mapas, atualizacoes e muito mais.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="Container" id="personagens">
+        <div class="list">
+            <div class="personagens">
+                <h2>Personagens</h2>
+
+                <div class="item" th:each="p, status : ${listaPersonagens}" th:classappend="${status.first} ? 'active'">
+                    <div class="img-personagem">
+                        <img th:src="${p.imagemUrl}" th:alt="${p.nome}">
+                    </div>
+                    <div class="content-p">
+                        <p class="information" th:text="${p.funcao}">Funcao</p>
+                        <h3 th:text="${p.nome}">Nome</h3>
+                        <p class="description" th:text="${p.descricao}">Descricao</p>
+                    </div>
+                </div>
+
+                <div class="arrows">
+                    <button id="prev" type="button" aria-label="Personagem anterior">
+                        <img src="https://img.icons8.com/ios-filled/50/0E1721/long-arrow-left.png" alt="">
+                    </button>
+                    <button id="next" type="button" aria-label="Proximo personagem">
+                        <img src="https://img.icons8.com/ios-filled/50/0E1721/long-arrow-left.png" alt="">
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cadastro" id="cadastro">
+        <div class="cadastro-content">
+
+            <p class="mensagem erro" th:if="${erro}" th:text="${erro}"></p>
+            <p class="mensagem sucesso" th:if="${sucesso}" th:text="${sucesso}"></p>
+
+            <div th:if="${usuarioLogado == null}">
+                <div class="abas">
+                    <a th:href="@{/(aba=login)}" th:classappend="${abaAtiva == 'login'} ? 'ativa'">FAZER LOGIN</a>
+                    <a th:href="@{/(aba=cadastro)}" th:classappend="${abaAtiva == 'cadastro'} ? 'ativa'">CRIAR CONTA</a>
+                </div>
+
+                <div th:if="${abaAtiva == 'login'}">
+                    <h2>ENTRAR NA SUA CONTA</h2>
+                    <form th:action="@{/entrar}" th:object="${contaRiot}" method="post" class="formulario">
+                        <input type="text" th:field="*{nick}" placeholder="Nick Name" required>
+                        <div class="campo-senha">
+                            <input type="password" th:field="*{password}" placeholder="Senha" required>
+                            <img class="olho" src="https://img.icons8.com/ios-filled/50/000000/visible.png" alt="Mostrar senha">
+                        </div>
+                        <button type="submit">ENTRAR</button>
+                    </form>
+                </div>
+
+                <div th:if="${abaAtiva == 'cadastro'}">
+                    <h2>CRIAR NOVA CONTA</h2>
+                    <form th:action="@{/cadastrar-conta}" th:object="${contaRiot}" method="post" class="formulario">
+                        <input type="text" th:field="*{nick}" placeholder="Escolha um Nick Name" required>
+                        <div class="campo-senha">
+                            <input type="password" th:field="*{password}" placeholder="Crie uma senha" required>
+                            <img class="olho" src="https://img.icons8.com/ios-filled/50/000000/visible.png" alt="Mostrar senha">
+                        </div>
+                        <button type="submit">CADASTRAR</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="logado" th:if="${usuarioLogado != null}">
+                <img width="80" height="80" src="https://img.icons8.com/color/96/valorant.png" alt="Logado">
+                <h2 th:text="'Bem-vindo, ' + ${usuarioLogado} + '!'">Bem-vindo!</h2>
+                <form th:action="@{/logout}" method="post">
+                    <button type="submit" class="botao-sair">SAIR (LOGOUT)</button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <script th:src="@{/js/scripts.js}"></script>
+</body>
+
+</html>

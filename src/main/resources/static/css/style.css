@@ -1,0 +1,344 @@
+:root {
+    --cor-fundo: #0E1721;
+    --cor-destaque: #CD3338;
+    --cor-azul: #4CD7F6;
+    --cor-texto: #ffffff;
+    font-size: 10px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    text-decoration: none;
+    transition: all 0.2s linear;
+    font-family: "Lora", serif;
+}
+
+body {
+    background: var(--cor-fundo);
+}
+
+section {
+    position: relative;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    max-width: 1800px;
+}
+
+input {
+    text-transform: none;
+}
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+}
+
+.header section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1.5rem;
+    padding-bottom: 2rem;
+}
+
+.navbar a {
+    color: var(--cor-texto);
+    font-size: 1.8rem;
+    margin-left: 6rem;
+}
+
+.navbar a:hover {
+    color: var(--cor-destaque);
+    padding-bottom: 0.5rem;
+    font-size: 2.2rem;
+}
+
+.home-container {
+    background: url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjWoIOfXwSR70ZVHkPJvOTw5KZTqyefZo5Jf3YgpU_F5A6e3Lsw3bSuS4DXdC7YRBURNORCFHsSEgqtfh5MvrvgeBLUPXf35hqR4M-smlHRHtzmlqze0b5OuT1NJDzYTaIcQEXLCOWfToeZ3gF8cMuQ-yYxJZMCz_s-N7i2f-rRLK-CP7j2hdEGvXWGSWE/d/valorant-wallpaper-4k.png) no-repeat center / cover;
+}
+
+.home-container section {
+    display: flex;
+    align-items: center;
+    height: 100vh;
+}
+
+.content {
+    max-width: 70rem;
+}
+
+.content h1 {
+    color: var(--cor-destaque);
+    font-size: 15rem;
+}
+
+.content p {
+    color: #000;
+    font-size: 2rem;
+    line-height: 1.8;
+}
+
+.sobre .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.imagem-content img {
+    width: 100%;
+    height: 100%;
+    border-radius: 1rem;
+}
+
+.sobre-content h2 {
+    color: var(--cor-azul);
+    font-size: 3rem;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.sobre-content p {
+    color: var(--cor-texto);
+    font-size: 1.5rem;
+    line-height: 1.6;
+    text-align: justify;
+}
+
+.personagens h2 {
+    color: var(--cor-destaque);
+    font-size: 5rem;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.Container .list {
+    position: relative;
+    width: 70vw;
+    height: 100%;
+    margin: auto;
+}
+
+.Container .item {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: translateX(100vw);
+    transition: 0.5s;
+}
+
+.Container .item.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.img-personagem {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-2%);
+    width: 70%;
+}
+
+.img-personagem img {
+    width: 100%;
+    transition: 0.5s;
+    transition-delay: 0.3s;
+}
+
+.content-p {
+    position: absolute;
+    right: 100px;
+    width: 100%;
+    height: 850%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 20px;
+}
+
+.content-p .information {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: var(--cor-texto);
+    text-transform: uppercase;
+}
+
+.content-p h3 {
+    font-size: 8em;
+    line-height: 1em;
+    color: var(--cor-texto);
+    font-family: "League Gothic", serif;
+    text-transform: uppercase;
+}
+
+.content-p .description {
+    max-width: 400px;
+    color: var(--cor-texto);
+    font-size: 15px;
+    text-align: right;
+}
+
+.arrows {
+    position: absolute;
+    top: 400%;
+    left: 50%;
+    width: 70vw;
+    transform: translate(-50%, -25px);
+    display: flex;
+    justify-content: space-between;
+}
+
+.arrows button {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.arrows button img {
+    width: 25px;
+    margin-top: 4px;
+}
+
+.arrows button:nth-child(2) img {
+    transform: scale(-1);
+}
+
+.arrows button:hover {
+    background: var(--cor-destaque);
+}
+
+.cadastro {
+    margin-top: 750px;
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+    background: var(--cor-fundo);
+}
+
+.cadastro-content {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.cadastro h2 {
+    color: var(--cor-destaque);
+    font-family: "League Gothic", serif;
+    font-size: 3.5rem;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.abas {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.abas a {
+    color: #888;
+    font-family: "League Gothic", serif;
+    font-size: 2.5rem;
+    font-weight: bold;
+    padding-bottom: 0.5rem;
+    border-bottom: 3px solid transparent;
+}
+
+.abas a.ativa {
+    color: var(--cor-destaque);
+    border-bottom-color: var(--cor-destaque);
+}
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.formulario input {
+    width: 100%;
+    padding: 1.5rem;
+    font-size: 1.5rem;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+.campo-senha {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.campo-senha input {
+    padding-right: 5rem;
+}
+
+.campo-senha .olho {
+    position: absolute;
+    right: 15px;
+    width: 25px;
+    cursor: pointer;
+    opacity: 0.6;
+}
+
+.formulario button {
+    padding: 1.5rem;
+    font-family: "League Gothic", serif;
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--cor-texto);
+    background: var(--cor-destaque);
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.logado {
+    text-align: center;
+}
+
+.logado img {
+    margin-bottom: 2rem;
+}
+
+.botao-sair {
+    width: 100%;
+    padding: 1.5rem;
+    font-family: "League Gothic", serif;
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--cor-destaque);
+    background: transparent;
+    border: 2px solid var(--cor-destaque);
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.botao-sair:hover {
+    color: var(--cor-texto);
+    background: var(--cor-destaque);
+}
+
+.mensagem {
+    padding: 1.2rem;
+    margin-bottom: 2rem;
+    border-radius: 5px;
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+.mensagem.erro {
+    color: #fff;
+    background: #8f1d22;
+}
+
+.mensagem.sucesso {
+    color: #fff;
+    background: #1f6f43;
+}
